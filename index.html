@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LEGION ARENA — v19.15 · Veteran Skins</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #111827 0%, #070b14 70%, #03060d 100%);
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card {
+    width: min(520px, 92vw);
+    padding: 32px 30px 28px;
+    border-radius: 18px;
+    background: rgba(11, 17, 32, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(56, 189, 248, 0.08);
+    text-align: center;
+  }
+  .kicker {
+    font: 700 11px ui-monospace, Consolas, monospace;
+    letter-spacing: .22em;
+    color: #38bdf8;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin-top: 8px;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    background: linear-gradient(90deg, #f8fafc 0%, #7dd3fc 50%, #fb7185 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    margin-top: 6px;
+    font: 600 12px ui-monospace, Consolas, monospace;
+    letter-spacing: .12em;
+    color: #94a3b8;
+  }
+  .bar-wrap {
+    margin-top: 24px;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 2%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #f43f5e 100%);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+    transition: width 120ms ease-out;
+  }
+  .meta {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font: 600 12px ui-monospace, Consolas, monospace;
+    color: #cbd5e1;
+  }
+  .hint {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.45;
+  }
+  .err {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    color: #fda4af;
+    font: 600 12px ui-monospace, Consolas, monospace;
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="kicker">2D SCI-FI ARENA SHOOTER • WEB PLAY</div>
+    <h1>LEGION ARENA</h1>
+    <div class="sub">v19.15 • VETERAN SKINS • 4 LEGIONS • 12 OPERATORS</div>
+    <div class="bar-wrap"><div class="bar-fill" id="bar"></div></div>
+    <div class="meta">
+      <span id="status">Connecting...</span>
+      <span id="pct">0%</span>
+    </div>
+    <div class="hint">Loading full sprite bundle (51.1 MB compressed). Cached in your browser after the first launch.</div>
+    <div class="err" id="err"></div>
+  </div>
+<script>
+(async function () {
+  const PARTS = [{"url":"data/legion-v19.15.part0.bin","bytes":10722024},{"url":"data/legion-v19.15.part1.bin","bytes":10722024},{"url":"data/legion-v19.15.part2.bin","bytes":10722024},{"url":"data/legion-v19.15.part3.bin","bytes":10722024},{"url":"data/legion-v19.15.part4.bin","bytes":10722023}];
+  const TOTAL = 53610119;
+  const bar = document.getElementById('bar');
+  const statusEl = document.getElementById('status');
+  const pctEl = document.getElementById('pct');
+  const errEl = document.getElementById('err');
+  const loaded = new Array(PARTS.length).fill(0);
+
+  function updateUI(msg) {
+    const sum = loaded.reduce((a, b) => a + b, 0);
+    const pct = Math.min(99, Math.round((sum / TOTAL) * 100));
+    bar.style.width = Math.max(2, pct) + '%';
+    pctEl.textContent = pct + '%';
+    statusEl.textContent = msg || ('Downloading... ' + (sum / 1048576).toFixed(1) + ' / ' + (TOTAL / 1048576).toFixed(1) + ' MB');
+  }
+
+  async function fetchPart(p, idx) {
+    const resp = await fetch(p.url, { cache: 'force-cache' });
+    if (!resp.ok) throw new Error('Failed to load ' + p.url + ' (HTTP ' + resp.status + ')');
+    if (!resp.body || !resp.body.getReader) {
+      const buf = new Uint8Array(await resp.arrayBuffer());
+      loaded[idx] = buf.length;
+      updateUI();
+      return buf;
+    }
+    const reader = resp.body.getReader();
+    const chunks = [];
+    let len = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      len += value.byteLength;
+      loaded[idx] = len;
+      updateUI();
+    }
+    const out = new Uint8Array(len);
+    let off = 0;
+    for (const c of chunks) { out.set(c, off); off += c.byteLength; }
+    return out;
+  }
+
+  try {
+    updateUI('Downloading game assets...');
+    const bufs = await Promise.all(PARTS.map((p, i) => fetchPart(p, i)));
+
+    bar.style.width = '99%';
+    pctEl.textContent = '99%';
+    statusEl.textContent = 'Unpacking Legion Arena v19.15...';
+
+    const merged = new Blob(bufs);
+    let htmlText;
+    if (typeof DecompressionStream !== 'undefined') {
+      const ds = new DecompressionStream('gzip');
+      const decompressedStream = merged.stream().pipeThrough(ds);
+      htmlText = await new Response(decompressedStream).text();
+    } else {
+      throw new Error('Your browser does not support DecompressionStream (gzip). Please use a modern Chrome, Edge, Firefox, or Safari browser.');
+    }
+
+    bar.style.width = '100%';
+    pctEl.textContent = '100%';
+    statusEl.textContent = 'Launching...';
+
+    document.open();
+    document.write(htmlText);
+    document.close();
+  } catch (e) {
+    statusEl.textContent = 'Load failed';
+    errEl.style.display = 'block';
+    errEl.textContent = String(e && e.message ? e.message : e);
+  }
+})();
+</script>
+</body>
+</html>
