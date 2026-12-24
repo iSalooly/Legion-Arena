@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LEGION ARENA — v19.15 · Veteran Skins</title>
+<title>LEGION ARENA — v20.0 · World Remaster, Outdoor Worlds &amp; Heavy HD</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -88,19 +88,19 @@
   <div class="card">
     <div class="kicker">2D SCI-FI ARENA SHOOTER • WEB PLAY</div>
     <h1>LEGION ARENA</h1>
-    <div class="sub">v19.15 • VETERAN SKINS • 4 LEGIONS • 12 OPERATORS</div>
+    <div class="sub">v20.0 • WORLD REMASTER • OUTDOOR WORLDS • 54 PROPS &amp; HEAVY HD</div>
     <div class="bar-wrap"><div class="bar-fill" id="bar"></div></div>
     <div class="meta">
       <span id="status">Connecting...</span>
       <span id="pct">0%</span>
     </div>
-    <div class="hint">Loading full sprite bundle (51.1 MB compressed). Cached in your browser after the first launch.</div>
+    <div class="hint">Loading full v20.0 sprite &amp; world bundle (62.2 MB compressed). Cached in your browser after the first launch.</div>
     <div class="err" id="err"></div>
   </div>
 <script>
 (async function () {
-  const PARTS = [{"url":"data/legion-v19.15.part0.bin","bytes":10722024},{"url":"data/legion-v19.15.part1.bin","bytes":10722024},{"url":"data/legion-v19.15.part2.bin","bytes":10722024},{"url":"data/legion-v19.15.part3.bin","bytes":10722024},{"url":"data/legion-v19.15.part4.bin","bytes":10722023}];
-  const TOTAL = 53610119;
+  const PARTS = [{"url":"data/legion-v20.0.part0.bin","bytes":10867392},{"url":"data/legion-v20.0.part1.bin","bytes":10867392},{"url":"data/legion-v20.0.part2.bin","bytes":10867392},{"url":"data/legion-v20.0.part3.bin","bytes":10867392},{"url":"data/legion-v20.0.part4.bin","bytes":10867392},{"url":"data/legion-v20.0.part5.bin","bytes":10867391}];
+  const TOTAL = 65204351;
   const bar = document.getElementById('bar');
   const statusEl = document.getElementById('status');
   const pctEl = document.getElementById('pct');
@@ -147,7 +147,7 @@
 
     bar.style.width = '99%';
     pctEl.textContent = '99%';
-    statusEl.textContent = 'Unpacking Legion Arena v19.15...';
+    statusEl.textContent = 'Unpacking Legion Arena v20.0...';
 
     const merged = new Blob(bufs);
     let htmlText;
