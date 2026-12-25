@@ -1,50 +1,50 @@
 {
   "version": "v20.2",
-  "totalBytes": 114350868,
+  "totalBytes": 114351428,
   "parts": [
     {
       "url": "data/legion-v20.2.part0.bin",
-      "bytes": 10395534
+      "bytes": 10395585
     },
     {
       "url": "data/legion-v20.2.part1.bin",
-      "bytes": 10395534
+      "bytes": 10395585
     },
     {
       "url": "data/legion-v20.2.part2.bin",
-      "bytes": 10395534
+      "bytes": 10395585
     },
     {
       "url": "data/legion-v20.2.part3.bin",
-      "bytes": 10395534
+      "bytes": 10395585
     },
     {
       "url": "data/legion-v20.2.part4.bin",
-      "bytes": 10395534
+      "bytes": 10395585
     },
     {
       "url": "data/legion-v20.2.part5.bin",
-      "bytes": 10395534
+      "bytes": 10395585
     },
     {
       "url": "data/legion-v20.2.part6.bin",
-      "bytes": 10395534
+      "bytes": 10395585
     },
     {
       "url": "data/legion-v20.2.part7.bin",
-      "bytes": 10395534
+      "bytes": 10395585
     },
     {
       "url": "data/legion-v20.2.part8.bin",
-      "bytes": 10395534
+      "bytes": 10395585
     },
     {
       "url": "data/legion-v20.2.part9.bin",
-      "bytes": 10395534
+      "bytes": 10395585
     },
     {
       "url": "data/legion-v20.2.part10.bin",
-      "bytes": 10395528
+      "bytes": 10395578
     }
   ]
 }
