@@ -1,0 +1,34 @@
+{
+  "version": "v20.2",
+  "totalBytes": 76966795,
+  "parts": [
+    {
+      "url": "data/legion-v20.2.part0.bin",
+      "bytes": 10995257
+    },
+    {
+      "url": "data/legion-v20.2.part1.bin",
+      "bytes": 10995257
+    },
+    {
+      "url": "data/legion-v20.2.part2.bin",
+      "bytes": 10995257
+    },
+    {
+      "url": "data/legion-v20.2.part3.bin",
+      "bytes": 10995257
+    },
+    {
+      "url": "data/legion-v20.2.part4.bin",
+      "bytes": 10995257
+    },
+    {
+      "url": "data/legion-v20.2.part5.bin",
+      "bytes": 10995257
+    },
+    {
+      "url": "data/legion-v20.2.part6.bin",
+      "bytes": 10995253
+    }
+  ]
+}

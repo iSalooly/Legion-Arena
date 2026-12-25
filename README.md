@@ -2,18 +2,22 @@
 
 **2D Sci-Fi Arena Shooter** — *Plazma Burst 2 + Quake Inspired.*
 
-## [▶ Play Legion Arena (v20.0) in Your Browser](https://isalooly.github.io/Legion-Arena/)
+## [▶ Play Legion Arena (v20.2) in Your Browser](https://isalooly.github.io/Legion-Arena/)
 
-> **First load note:** All 4 Legions, Standard & Veteran operator skins, 43 remastered `@2×` terrain families, 12 Outdoor Skies & 12 Transparent Midgrounds, 54 flat-2D props, 21 doors/gates/hatches, Base Heavy HD weapons & turrets, arenas, and sound are bundled into ~62.2 MB of compressed game data (split into 6 parallel chunks) with a live loading bar, then cached in your browser after the first launch.
+> **First load note:** All 4 Legions, Standard & Veteran operator skins, 16 bespoke reworked maps (Indoor, Faction Outdoor, Extra Outdoor & CTF), 42 lossless PNG `@2×` terrain atlases, 5 lossless PNG interior backwalls, 12 Outdoor Skies & 12 Transparent Midgrounds, 54 flat-2D props, 21 doors/gates/hatches, Base Heavy HD weapons & turrets, AI bot chat, and audio are bundled into ~73.4 MB of compressed game data (split into 7 parallel chunks) with a live loading bar, then cached in your browser after the first launch.
 
 ---
 
-### What's Inside (v20.0 — World Remaster, Outdoor Worlds & Heavy HD)
-- **43 Remastered `@2×` Terrain Families & 84 Matched Covers:** 5 families per Legion, Farmhouse Concrete & 3 Wood kits, 14 Neutral/Outdoor kits (grass, autumn, winter, desert, canyon, snow/ice, cliff, highway, city streets), and 5 Off-World Outdoor kits (Alien Ochre & Crystal, Space Mars & Lunar, Android Slag) rendered with a crisp native `@2×` HD terrain cache.
-- **12 Outdoor Skies & 12 Transparent Midgrounds (144 Parallax Combos):** Layered far-sky + transparent midground parallax renderer with independent Sky & Midground pickers in the Map Editor, 11 Outdoor & Off-World themes, and a live Combo Previewer in the Dev Gallery.
-- **54 Flat-2D Props & Training Center:** 21 Batch 1 props (Training Center, Outdoor forest/desert/winter, City Street, Off-World) and 33 Updated Batch 2 faction base props (including all 4 solid-back Skinline A faction weapon racks), plus the Training Center firing range backdrop and 21 remastered doors/gates/hatches with 0px gap-fixed frames.
-- **Base Heavy & Deployables HD + Zero-Lag Combat:** Remastered Base Rockets, smooth liquid-energy 3-State BFGs, Split HD Turrets, HD Grenades, all-7-slot barrel-aligned muzzles, Active / Perfect Reloads, Kinetic Dash, Tactical Slide, and Blade Slash projectile deflection.
-- **4 Playable Legions & Veteran Operator Skins:** Space, Civil, Alien, and Android Legions across Light (Grapple), Medium (Auto-Turret), and Heavy (Aegis Barrier), with unlockable Rank 06 Veteran Operator skins, 3-stage Battle Damage, Full-gore Dismemberment, Per-Faction Progression (15 Ranks, 30,000 XP cap), Rotating Bounties, and Built-In Map Editor (ALE).
+### What's New in v20.2 — Maps, CTF, Tactical Lobby & HUD Polish
+- **16 Brand-New Reworked Maps Built From Scratch:**
+  - **4 Faction Indoor Arenas:** *Orbital Hangar* (Space), *Iron Bunker* (Civil), *Sun Sanctum* (Alien), *Core Foundry* (Android) — seated flush floor-to-ceiling against lossless interior backwalls (legacy grey gear fallback removed).
+  - **4 Faction Outdoor Arenas:** *Mars Colony* (Space), *Neo Citadel* (Civil), *Ochre Wastes* (Alien), *Slag Yard* (Android) with open skyboxes and full vertical air mobility.
+  - **4 Extra Outdoor Arenas:** *Lunar Ridge*, *Crystal Rift*, *Alpine Peak*, and *Golden Canyon*.
+  - **4 Dedicated Symmetrical CTF Maps:** *Red Frontier* & *Twin Bunkers* (3v3 CTF) and *Quadrant Spire* & *Crucible Grid* (4-Way 2×2 Quadrant CTF).
+- **Capture The Flag (`3v3 CTF` & `4-Way CTF`):** Full waving world & carrier back-mounted flags, `15s` dropped auto-return ring, instant friendly touch return, home-flag-required capture rule, live HUD Flag Status strip, Minimap waving flags, CTF XP rewards (`+150` Cap / `+60` Carrier Stop / `+50` Return / `+35` Steal), CTF AI bot callouts, and role-aware squad bots (*Runner*, *Defender*, *Escort*).
+- **Unified Tactical Match Lobby:** Single-screen 3-column Match Lobby with category tabs, live map mini-previews, playstyle callouts, Kill/Capture & Time limits, live Bounty rerolls, and animated Operator staging.
+- **Lossless Terrain & Backwall Sharpness Pass:** All 42 terrain atlases & 5 interior backwalls repacked as lossless PNGs with 1:1 `@2×` pixel-exact stamping, crisp `1×` zoomed-out mipmaps, and `2.0×` HiDPI DPR canvas scaling.
+- **Experimental HUD Layouts & Weapon Pickup Toasts:** Try **Exp A (Combat Deck)**, **Exp B (Vitals-Over-Ammo)**, and **Exp C (Arena Cockpit)** plus **Hide Unowned Slots** and slide-in `+Weapon [slot]` pickup toasts in HUD Settings — alongside all 6 standard v20.1 faction-themed HUD layouts and live AI Bot Chat / Banter.
 
 ### Controls
 | Key | Action |
@@ -28,4 +32,6 @@
 | **Q / F** | Class Ability (Grapple / Turret / Aegis) |
 | **G** | Grenade |
 | **V** | Drop Weapon |
+| **Enter** | Live Chat / Bot Banter |
+| **Tab** | Tactical Big Minimap |
 | **Esc** | Pause Menu & Live Bounties |
